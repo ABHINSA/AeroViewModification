@@ -8,13 +8,21 @@ export const getAllVehicles = async () => {
   try {
     const state = store.getState();
     const authKey = state.auth?.authKey;
-    if (!authKey) return [];
+    if (!authKey) {
+      return {
+        data: {
+          statusCode: 401,
+          resultSet: [],
+          result: "Auth key missing"
+        }
+      };
+    }
 
     const res = await axios.get("/VehicleDetails/GetVehicleDetails", {
       headers: { "auth-key": authKey },
     });
 
-    return res.data?.resultSet || [];
+    return res;
   } catch (err) {
     console.error(err);
     throw err;

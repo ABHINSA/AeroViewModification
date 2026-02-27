@@ -29,6 +29,7 @@ import EmployeeDashboard from "./pages/EmployeeDashboard";
 import EmployeeNearbyVehicles from "./pages/EmployeeNearbyVehicles";
 import EmployeeBooking from "./pages/EmployeeBooking";
 import EmployeeMyBookings from "./pages/EmployeeMyBookings";
+import ScheduleBooking from "./pages/ScheduleBooking";
 
 // DRIVER PAGES
 import DriverDashboard from "./pages/DriverDashboard";
@@ -195,6 +196,14 @@ function App() {
         element={
           <PrivateRoute>
             <EmployeeMyBookings />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/employee/schedule-booking"
+        element={
+          <PrivateRoute>
+            <ScheduleBooking />
           </PrivateRoute>
         }
       />

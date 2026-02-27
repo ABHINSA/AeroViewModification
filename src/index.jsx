@@ -6,7 +6,6 @@ import { BrowserRouter } from "react-router-dom";
 import axios from "axios";
 import App from "./App";
 import { store, persistor } from "./store";
-import AuthContextProvider from "./context/AuthContext";
 import "./index.css";
 import "leaflet/dist/leaflet.css";
 import * as serviceWorkerRegistration from "./serviceWorkerRegistration";
@@ -19,9 +18,7 @@ root.render(
   <Provider store={store}>
     <PersistGate loading={null} persistor={persistor}>
       <BrowserRouter>
-        <AuthContextProvider>
-          <App />
-        </AuthContextProvider>
+        <App />
       </BrowserRouter>
     </PersistGate>
   </Provider>
@@ -29,3 +26,4 @@ root.render(
 
 // Register service worker for PWA (caching / offline)
 serviceWorkerRegistration.register();
+

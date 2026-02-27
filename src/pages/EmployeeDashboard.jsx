@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup, CircleMarker, useMap } from "react-leaflet";
 import L from "leaflet";
+import { Calendar } from "lucide-react";
 import RecenterButton from "../components/RecenterButton";
 import api from "../services/api";
 import { useSelector } from "react-redux";
@@ -1017,9 +1018,17 @@ export default function EmployeeDashboard() {
             </div>
           </div>
           
-          {/* Right Side: Placeholder for future features */}
+          {/* Right Side: Schedule Booking Button */}
           <div className="flex-shrink-0">
-            {/* Future: Online status or other features */}
+            <button
+              onClick={() => navigate("/employee/schedule-booking")}
+              className="booking-button-eye-catching relative w-full sm:w-auto bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 hover:from-blue-800 hover:via-blue-900 hover:to-blue-800 active:from-blue-700 active:via-blue-800 active:to-blue-900 text-white font-bold py-2.5 md:py-3 px-3 sm:px-6 rounded-lg shadow-lg hover:shadow-2xl transition-all flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap border-2 border-blue-700"
+              title="⭐ Schedule a new vehicle booking - Book Now!"
+            >
+              <Calendar className="flex-shrink-0 animate-pulse" size={20} />
+              <span className="hidden xs:inline font-extrabold">Schedule Booking</span>
+              <span className="xs:hidden font-extrabold">Book Now</span>
+            </button>
           </div>
         </div>
 

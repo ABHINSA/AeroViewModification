@@ -15,7 +15,13 @@ export const getAllUsers = async () => {
 
     if (!authKey) {
       console.warn("⚠️ Auth key not found. Please log in first.");
-      return [];
+      return {
+        data: {
+          statusCode: 401,
+          resultSet: [],
+          result: "Auth key missing"
+        }
+      };
     }
 
     // ✅ Call the API using the shared api instance
@@ -23,14 +29,8 @@ export const getAllUsers = async () => {
 
     console.log("✅ API Response:", response.data);
 
-    const data = response.data;
-
-    // ✅ Handle response formats safely
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data.resultSet)) return data.resultSet;
-
-    console.warn("⚠️ Unexpected response format:", data);
-    return [];
+    // ✅ Return response as-is so action creator can access response.data.statusCode
+    return response;
   } catch (error) {
     console.error("❌ Error fetching users:", error);
     throw error;

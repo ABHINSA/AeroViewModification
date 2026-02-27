@@ -11,7 +11,13 @@ export const getAllBookings = async () => {
 
     if (!authKey) {
       console.warn("⚠️ Auth key not found. Please log in first.");
-      return [];
+      return {
+        data: {
+          statusCode: 401,
+          resultSet: [],
+          result: "Auth key missing"
+        }
+      };
     }
 
     // ✅ API call using CRA proxy (no full URL)
@@ -23,14 +29,8 @@ export const getAllBookings = async () => {
 
     console.log("✅ Booking API Response:", response.data);
 
-    const data = response.data;
-
-    // ✅ Handle response formats safely
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data.resultSet)) return data.resultSet;
-
-    console.warn("⚠️ Unexpected booking response format:", data);
-    return [];
+    // ✅ Return response as-is so action creator can access response.data.statusCode
+    return response;
   } catch (error) {
     console.error("❌ Error fetching bookings:", error);
     throw error;

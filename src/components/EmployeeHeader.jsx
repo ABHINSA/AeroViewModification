@@ -34,6 +34,7 @@ const EmployeeHeader = () => {
   const navLinks = [
     { name: "Dashboard", path: "/employee/dashboard" },
     { name: "My Bookings", path: "/employee/my-bookings" },
+    { name: "Schedule Booking", path: "/employee/schedule-booking" },
   ];
 
   const isActive = (path) => location.pathname === path;

@@ -1,19 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { persistStore, persistReducer } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
-import { combineReducers } from '@reduxjs/toolkit'
-import { AuthReducer } from './reducers/AuthReducer'
+import rootReducer from './reducers/rootReducer'
 
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth']
+  whitelist: ['auth', 'ui'] // Persist auth and ui state
 }
-
-const rootReducer = combineReducers({
-  auth: AuthReducer,
-})
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
@@ -28,3 +23,4 @@ export const store = configureStore({
 })
 
 export const persistor = persistStore(store)
+
