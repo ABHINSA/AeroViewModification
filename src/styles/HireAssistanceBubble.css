@@ -1,0 +1,240 @@
+/* Hire Assistance Bubble Styles - Simplified */
+
+.hire-assistance-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Floating Bubble - Collapsed State */
+.hire-assistance-bubble {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  box-shadow: 0 4px 16px rgba(0, 123, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  animation: bounce 2s infinite;
+}
+
+.hire-assistance-bubble:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
+}
+
+.bubble-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-align: center;
+}
+
+.bubble-icon {
+  font-size: 32px;
+}
+
+.bubble-status {
+  font-size: 10px;
+  font-weight: 600;
+  word-break: break-word;
+  max-width: 70px;
+  line-height: 1.2;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+/* Modal Popup - Small, Centered */
+.modal-popup {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 350px;
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  color: #666;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+}
+
+/* Modal Content */
+.modal-content {
+  padding: 20px;
+}
+
+.modal-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.modal-btn:active {
+  transform: scale(0.98);
+}
+
+/* Maps Button */
+.maps-btn {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+}
+
+.maps-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+/* Emergency Button */
+.emergency-btn {
+  background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+  color: white;
+}
+
+.emergency-btn:hover {
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hire-assistance-container {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .hire-assistance-bubble {
+    width: 70px;
+    height: 70px;
+  }
+
+  .bubble-icon {
+    font-size: 28px;
+  }
+
+  .modal-popup {
+    width: 85%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hire-assistance-container {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .hire-assistance-bubble {
+    width: 60px;
+    height: 60px;
+  }
+
+  .bubble-icon {
+    font-size: 24px;
+  }
+
+  .bubble-status {
+    font-size: 8px;
+  }
+
+  .modal-popup {
+    width: 90%;
+    max-width: 280px;
+  }
+
+  .modal-btn {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+}
+
+

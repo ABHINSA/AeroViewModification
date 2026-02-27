@@ -1,0 +1,240 @@
+/* Global styles - Tailwind CSS handles most resets */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Mobile-Responsive Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure responsive font sizes */
+body {
+  font-size: clamp(14px, 2vw, 16px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Touch-friendly tap targets */
+@media (max-width: 768px) {
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 44px;
+  }
+}
+
+/* Map containers - mobile optimized */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile-optimized map height */
+@media (max-width: 768px) {
+  .map-container {
+    height: 50vh;
+    min-height: 300px;
+  }
+}
+
+@media (min-width: 769px) {
+  .map-container {
+    height: 70vh;
+  }
+}
+
+/* Responsive grid for vehicle filters */
+@media (max-width: 640px) {
+  .filter-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .filter-button {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}
+
+/* Better touch interactions */
+@media (hover: none) and (pointer: coarse) {
+  button:active,
+  a:active {
+    opacity: 0.8;
+  }
+}
+
+/* Responsive form inputs */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Modal responsiveness */
+@media (max-width: 768px) {
+  .modal,
+  .dialog,
+  [role="dialog"] {
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+    max-height: 90vh;
+  }
+}
+
+/* Prevent zoom on input focus */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Scrollbar styling for mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+}
+
+/* Popup mobile optimization */
+@media (max-width: 768px) {
+  .popup-mobile-optimized .leaflet-popup-content {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .popup-mobile-optimized .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+  }
+
+  .leaflet-popup-tip {
+    height: 8px;
+  }
+}
+
+/* Button sizing for mobile */
+@media (max-width: 640px) {
+  .btn-mobile {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .btn-mobile-lg {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Spacing utilities for mobile */
+@media (max-width: 640px) {
+  .px-safe {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
+
+/* Flexible layout for small screens */
+@media (max-width: 640px) {
+  .flex-mobile-col {
+    flex-direction: column;
+  }
+
+  .grid-mobile-1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive header adjustments */
+@media (max-width: 640px) {
+  header {
+    padding: 8px 12px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+  h1 {
+    font-size: clamp(20px, 6vw, 32px);
+  }
+
+  h2 {
+    font-size: clamp(18px, 5vw, 28px);
+  }
+
+  h3 {
+    font-size: clamp(16px, 4vw, 24px);
+  }
+}
+
+/* Table responsiveness */
+@media (max-width: 640px) {
+  table {
+    font-size: 12px;
+  }
+
+  table thead,
+  table tbody tr {
+    display: block;
+  }
+
+  table th,
+  table td {
+    padding: 8px;
+  }
+}
+
+/* Card responsive spacing */
+@media (max-width: 640px) {
+  .card-mobile {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Overlay safe area */
+@media (max-width: 640px) {
+  .modal-mobile {
+    margin: 12px;
+    max-height: calc(100vh - 24px);
+    border-radius: 12px;
+  }
+}
+
+
